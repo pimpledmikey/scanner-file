@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  malware-scanner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+    environment:
+      - VIRUSTOTAL_API_KEY=${VIRUSTOTAL_API_KEY:-a327508b2f0c93a75a0ae45e0397af9da46f77db83e37d97f809b980228bdc33}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
